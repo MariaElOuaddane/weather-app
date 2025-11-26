@@ -1,0 +1,193 @@
+/* --- Reset & Global Styles --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100%;
+  overflow-x: hidden; /* prevent horizontal scroll */
+  font-family: 'Inter', Arial, sans-serif;
+  background: linear-gradient(135deg, #e0f7fa, #f0f4f8);
+  color: #333;
+}
+
+/* --- App Container --- */
+.app {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+/* --- Heading --- */
+h1 {
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 2rem;
+  color: #1e1e2f;
+}
+
+/* --- Search Bar --- */
+.search-bar {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.search-bar input {
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  width: 65%;
+  border: none;
+  border-radius: 12px 0 0 12px;
+  outline: none;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  transition: box-shadow 0.3s;
+}
+
+.search-bar input:focus {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.search-bar button {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  border: none;
+  border-radius: 0 12px 12px 0;
+  background: linear-gradient(135deg, #4a90e2, #357ab7);
+  color: white;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.search-bar button:hover {
+  background: linear-gradient(135deg, #357ab7, #2461a3);
+  transform: translateY(-2px);
+}
+
+/* --- Current Weather --- */
+.current-weather {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 20px;
+  margin-bottom: 2rem;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.current-weather:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.12);
+}
+
+.weather-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.weather-main img {
+  width: 90px;
+  height: 90px;
+}
+
+.temp {
+  font-size: 2.5rem;
+  font-weight: 600;
+  margin-left: 1rem;
+  color: #1e1e2f;
+}
+
+.current-weather p {
+  margin: 0.3rem 0;
+  color: #555;
+  font-weight: 500;
+}
+
+/* --- Hourly Forecast --- */
+.hourly-forecast {
+  display: flex;
+  overflow-x: auto;
+  padding: 0.5rem 0;
+  gap: 0.75rem;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.hourly-forecast::-webkit-scrollbar {
+  height: 8px;
+}
+
+.hourly-forecast::-webkit-scrollbar-thumb {
+  background: #4a90e2;
+  border-radius: 4px;
+}
+
+.hourly-forecast::-webkit-scrollbar-track {
+  background: #dbe6f0;
+}
+
+.hour {
+  background: white;
+  padding: 1rem;
+  border-radius: 20px;
+  min-width: 90px;
+  flex: 0 0 auto; /* prevents shrinking in flex */
+  text-align: center;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.hour:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.12);
+}
+
+.hour img {
+  width: 50px;
+  height: 50px;
+  margin-bottom: 0.25rem;
+}
+
+.hour p {
+  margin: 0.25rem 0;
+  font-weight: 500;
+  color: #555;
+}
+
+/* --- Cards & Buttons General --- */
+button {
+  font-family: 'Inter', Arial, sans-serif;
+  outline: none;
+  border: none;
+}
+
+.current-weather, .hour {
+  margin-bottom: 1rem;
+}
+
+/* --- Responsive tweaks --- */
+@media (max-width: 480px) {
+  .search-bar input {
+    width: 55%;
+  }
+
+  .temp {
+    font-size: 2rem;
+  }
+
+  .hour {
+    min-width: 70px;
+    padding: 0.75rem;
+  }
+
+  .hour img {
+    width: 40px;
+    height: 40px;
+  }
+}
+
